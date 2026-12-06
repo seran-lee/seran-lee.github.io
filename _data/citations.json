@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "author": {
-    "cited_by_count": 118,
+    "cited_by_count": 121,
     "h_index": 4,
     "i10_index": 2,
     "works_count": 13
   },
   "works": {
     "https://doi.org/10.1037/cou0000368": {
-      "cited_by_count": 85,
+      "cited_by_count": 88,
       "counts_by_year": [
         {
           "year": 2026,
@@ -16,11 +16,11 @@
         },
         {
           "year": 2025,
-          "cited_by_count": 17
+          "cited_by_count": 18
         },
         {
           "year": 2024,
-          "cited_by_count": 12
+          "cited_by_count": 13
         }
       ]
     },
