@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "author": {
-    "cited_by_count": 121,
+    "cited_by_count": 124,
     "h_index": 4,
     "i10_index": 2,
-    "works_count": 13
+    "works_count": 14
   },
   "works": {
     "https://doi.org/10.1037/cou0000368": {
-      "cited_by_count": 88,
+      "cited_by_count": 89,
       "counts_by_year": [
         {
           "year": 2026,
@@ -25,7 +25,7 @@
       ]
     },
     "https://doi.org/10.3389/fpsyg.2021.611464": {
-      "cited_by_count": 18,
+      "cited_by_count": 19,
       "counts_by_year": [
         {
           "year": 2026,
@@ -33,7 +33,7 @@
         },
         {
           "year": 2025,
-          "cited_by_count": 2
+          "cited_by_count": 3
         },
         {
           "year": 2024,
@@ -64,7 +64,7 @@
       ]
     },
     "https://doi.org/10.23844/kjcp.2021.02.33.1.539": {
-      "cited_by_count": 7,
+      "cited_by_count": 8,
       "counts_by_year": [
         {
           "year": 2026,
@@ -76,7 +76,7 @@
         },
         {
           "year": 2024,
-          "cited_by_count": 2
+          "cited_by_count": 3
         }
       ]
     },
@@ -118,6 +118,10 @@
       "counts_by_year": []
     },
     "https://doi.org/10.1037/e515672026-001": {
+      "cited_by_count": 0,
+      "counts_by_year": []
+    },
+    "https://doi.org/10.23844/kjcp.2024.11.36.4.1563": {
       "cited_by_count": 0,
       "counts_by_year": []
     }
