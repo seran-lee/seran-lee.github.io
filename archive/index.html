@@ -759,8 +759,8 @@
           <span class="status-dot"></span>
           <span id="headerStatus">보관 서재 76편</span>
         </div>
-        <a href="editorial.html" class="btn-nav-map-pill" style="text-decoration:none;" title="Weekly Newsletter">
-          <span>📰 Weekly Newsletter (11.01 ~ 11.07)</span>
+        <a href="editorial.html" class="btn-nav-map-pill" id="navNewsletterPill" style="text-decoration:none;" title="Weekly Newsletter">
+          <span>📰 Weekly Newsletter</span>
         </a>
         <button class="btn-theme-toggle" id="themeToggleBtn">다크모드</button>
       </div>
@@ -795,7 +795,7 @@
       <!-- Weekly Newsletter (The Spark Review) Lead Card -->
       <article class="featured" id="featuredBox" style="background:var(--paper); border:1.5px solid var(--ink); box-shadow:0 4px 16px rgba(0,0,0,0.04);">
         <div class="featured-side" style="background:var(--paper-subtle); border-right:1px solid var(--line);">
-          <div class="date" style="font-size:1.55rem; font-weight:800; line-height:1.15; letter-spacing:-0.03em;">Issue 45<br><span style="font-size:0.85rem; font-weight:600; color:var(--muted);">11.01~11.07</span></div>
+          <div class="date" id="featuredIssueDate" style="font-size:1.55rem; font-weight:800; line-height:1.15; letter-spacing:-0.03em;">Issue 52<br><span style="font-size:0.85rem; font-weight:600; color:var(--muted);">최신호 로딩중</span></div>
           <span class="badge" style="background:var(--navy); color:#ffffff; padding:2px 8px; border-radius:2px; font-size:10.5px;">Weekly Newsletter</span>
         </div>
         <div class="featured-body">
@@ -803,24 +803,19 @@
             THE SPARK REVIEW · 주간 학술·정책 인텔리전스 완결형 리포트
           </div>
           <h2 style="font-size:1.35rem; margin:6px 0 10px; line-height:1.4;">
-            <a href="editorial.html" style="color:var(--ink); text-decoration:none;">11월 1주차 학술 지형 총평: “노동 이전의 '괜찮은 교육'과 일터의 '직무 잠김', 그리고 AI 비대면 심리지원의 전환점”</a>
+            <a href="editorial.html" id="featuredIssueTitle" style="color:var(--ink); text-decoration:none;">최신 주간 학술 지형 총평 불러오는 중...</a>
           </h2>
-          <p class="featured-summary" style="margin:0 0 14px; font-size:14px; line-height:1.65; color:var(--ink);">
-            주간 유입 35편 중 엄선된 SSCI 코어 7편(중국 괜찮은 교육 척도, 직무 잠김 척도 개발, AI 비대면 심리지원 내재화 수치심 등)과 KDI·통계청 국책 실증 지표를 입체적으로 교차 분석한 연구 총론입니다.
+          <p class="featured-summary" id="featuredIssueSummary" style="margin:0 0 14px; font-size:14px; line-height:1.65; color:var(--ink);">
+            구글 시트(시트3)에서 최신 주간 인텔리전스 리포트를 동기화하고 있습니다.
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
-            <span style="font-size:11.5px; padding:2px 8px; background:var(--sky); border:1px solid var(--line); border-radius:2px; color:var(--ink); font-weight:500;">#일터심리학(PWT)</span>
-            <span style="font-size:11.5px; padding:2px 8px; background:var(--sky); border:1px solid var(--line); border-radius:2px; color:var(--ink); font-weight:500;">#PreWorkS(11문항)</span>
-            <span style="font-size:11.5px; padding:2px 8px; background:var(--sky); border:1px solid var(--line); border-radius:2px; color:var(--ink); font-weight:500;">#생성형AI×SCCT</span>
-            <span style="font-size:11.5px; padding:2px 8px; background:var(--sky); border:1px solid var(--line); border-radius:2px; color:var(--ink); font-weight:500;">#흥미부합도혁신(LRIF)</span>
-            <span style="font-size:11.5px; padding:2px 8px; background:var(--sky); border:1px solid var(--line); border-radius:2px; color:var(--ink); font-weight:500;">#청년숙련사다리</span>
+          <div id="featuredIssueTags" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
           </div>
           <div class="featured-actions">
-            <a href="editorial.html" class="btn-read-lead" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-              <span>주간 리포트 전문 읽기 (Issue 45) →</span>
+            <a href="editorial.html" id="featuredIssueReadBtn" class="btn-read-lead" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+              <span>주간 리포트 전문 읽기 →</span>
             </a>
-            <a href="https://doi.org/10.1177/02762374261496214" target="_blank" rel="noopener" class="btn-doi-direct" style="color:var(--muted); font-size:12px;" title="PreWorkS 저널 원문">
-              대표 논문 원문 (PreWorkS) ↗
+            <a href="https://doi.org/10.1177/02762374261496214" id="featuredIssueDoi" target="_blank" rel="noopener" class="btn-doi-direct" style="color:var(--muted); font-size:12px; display:none;" title="대표 논문 원문">
+              대표 논문 원문 ↗
             </a>
           </div>
         </div>
@@ -2644,6 +2639,112 @@
       }
     }
 
+    // 최신 주간 리포트(시트3) 실시간 동기화
+    async function syncLatestEditorial() {
+      const SHEET3_GVIZ_URL = "https://docs.google.com/spreadsheets/d/1pisWbhT4MS8sqvrz4_uFTRhSGDEWqcnyyIO9hISJstY/gviz/tq?sheet=%EC%8B%9C%ED%8A%B83&tqx=out:json";
+      try {
+        const res = await fetch(SHEET3_GVIZ_URL);
+        if (!res.ok) return;
+        const text = await res.text();
+        const m = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
+        if (!m) return;
+        const gviz = JSON.parse(m[1]);
+        const rows = (gviz.table && gviz.table.rows) || [];
+        if (rows.length === 0) return;
+
+        const getVal = (r, idx) => (r.c && r.c[idx] && r.c[idx].v != null) ? String(r.c[idx].v).trim() : "";
+
+        // 마지막 meta 행 찾기
+        let lastMetaIdx = -1;
+        for (let i = rows.length - 1; i >= 0; i--) {
+          if (getVal(rows[i], 0).toLowerCase() === "meta") {
+            lastMetaIdx = i;
+            break;
+          }
+        }
+        if (lastMetaIdx === -1) return;
+
+        const metaRow = rows[lastMetaIdx];
+        let editorialRow = null;
+        let firstPaperRow = null;
+        for (let i = lastMetaIdx + 1; i < rows.length; i++) {
+          const t = getVal(rows[i], 0).toLowerCase();
+          if (t === "meta") break;
+          if (t === "editorial" && !editorialRow) editorialRow = rows[i];
+          if (t === "paper" && !firstPaperRow) firstPaperRow = rows[i];
+        }
+
+        const metaId = getVal(metaRow, 1);
+        const metaTitle = getVal(metaRow, 3);
+        const metaCol4 = getVal(metaRow, 4);
+        const metaCol5 = getVal(metaRow, 5);
+        const metaTheory = getVal(metaRow, 6);
+        const metaFindings = getVal(metaRow, 7);
+
+        // 호수(Issue 번호) 및 날짜 파싱
+        const issueMatch = (metaId + " " + metaTitle + " " + metaCol5).match(/(?:issue|제)\s*(\d+)/i);
+        const issueNum = issueMatch ? issueMatch[1] : "";
+        const issueLabel = issueNum ? `Issue ${issueNum}` : (metaTitle || "최신호");
+        const dateMatch = (metaCol4 + " " + metaCol5).match(/\d{4}\.\s*\d{1,2}\.\s*\d{1,2}/);
+        const dateLabel = dateMatch ? dateMatch[0].replace(/\s+/g, "") : metaCol4;
+
+        // 상단 네비게이션 필 업데이트
+        const navPill = document.getElementById("navNewsletterPill");
+        if (navPill) {
+          navPill.innerHTML = `<span>📰 Weekly Newsletter (${escapeHtml(issueLabel)}${dateLabel ? " · " + escapeHtml(dateLabel) : ""})</span>`;
+        }
+
+        // 리드 카드 좌측 호수/날짜 업데이트
+        const sideDateEl = document.getElementById("featuredIssueDate");
+        if (sideDateEl) {
+          sideDateEl.innerHTML = `${escapeHtml(issueLabel)}<br><span style="font-size:0.85rem; font-weight:600; color:var(--muted);">${escapeHtml(dateLabel)}</span>`;
+        }
+
+        // 제목 & 요약 업데이트
+        const titleEl = document.getElementById("featuredIssueTitle");
+        if (titleEl) {
+          const edTitle = editorialRow ? getVal(editorialRow, 3) : "";
+          titleEl.textContent = edTitle || metaTitle || "주간 학술 지형 총평";
+        }
+
+        const summaryEl = document.getElementById("featuredIssueSummary");
+        if (summaryEl) {
+          const edFindings = editorialRow ? getVal(editorialRow, 7) : "";
+          const rawSum = metaFindings || edFindings || "";
+          summaryEl.textContent = rawSum.length > 220 ? rawSum.slice(0, 220) + "…" : rawSum;
+        }
+
+        // 해시태그 추출
+        const tagsEl = document.getElementById("featuredIssueTags");
+        if (tagsEl) {
+          const tags = (metaTheory.match(/#[^\s,)]+/g) || []).slice(0, 6);
+          tagsEl.innerHTML = tags.map(tag =>
+            `<span style="font-size:11.5px; padding:2px 8px; background:var(--sky); border:1px solid var(--line); border-radius:2px; color:var(--ink); font-weight:500;">${escapeHtml(tag)}</span>`
+          ).join("");
+        }
+
+        // 버튼 텍스트 업데이트
+        const readBtn = document.getElementById("featuredIssueReadBtn");
+        if (readBtn) {
+          readBtn.innerHTML = `<span>주간 리포트 전문 읽기 (${escapeHtml(issueLabel)}) →</span>`;
+        }
+
+        // 대표 논문 원문 DOI 링크 업데이트
+        const doiBtn = document.getElementById("featuredIssueDoi");
+        if (doiBtn && firstPaperRow) {
+          const jMeta = getVal(firstPaperRow, 5);
+          const cit = getVal(firstPaperRow, 10);
+          const urlMatch = (jMeta + " " + cit).match(/https?:\/\/[^\s|]+/);
+          if (urlMatch) {
+            doiBtn.href = urlMatch[0];
+            doiBtn.style.display = "inline-flex";
+          }
+        }
+      } catch (err) {
+        console.warn("Latest editorial sync skipped:", err);
+      }
+    }
+
     // 초기 실행 (0초 즉각 렌더링)
     // updateFeaturedBox(); // Weekly Newsletter 카드로 상시 고정
     render();
@@ -2651,6 +2752,7 @@
 
     // 백그라운드 확인
     syncZoteroLive();
+    syncLatestEditorial();
   </script>
 </body>
 </html>

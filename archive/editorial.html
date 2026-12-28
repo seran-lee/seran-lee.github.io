@@ -1102,6 +1102,13 @@
         if (allIssues.length <= 1 && badgeEl) {
           badgeEl.textContent = metaRow.title || "Issue 42";
         }
+        const navLinkEl = document.getElementById("navNewsletterLink");
+        if (navLinkEl) {
+          const im = (metaRow.id + " " + metaRow.title + " " + metaRow.journal_meta).match(/(?:issue|제)\s*(\d+)/i);
+          const dm = (metaRow.authors_source + " " + metaRow.journal_meta).match(/\d{4}\.\s*\d{1,2}\.\s*\d{1,2}/);
+          const lbl = im ? `Issue ${im[1]}` : "최신호";
+          navLinkEl.textContent = `Weekly Newsletter (${lbl}${dm ? " · " + dm[0].replace(/\s+/g, "") : ""})`;
+        }
         document.getElementById("heroDate").textContent = metaRow.authors_source || "2026. 10. 17";
         document.getElementById("heroMetaLabel").textContent = metaRow.journal_meta || "The Spark Review";
         document.getElementById("heroTitle").textContent = metaRow.findings || "주간 학술·정책 인텔리전스";
