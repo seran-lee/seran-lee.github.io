@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-11-07",
+  "updated_at": "2026-12-28",
   "author": {
-    "cited_by_count": 102,
+    "cited_by_count": 127,
     "h_index": 4,
     "i10_index": 2,
-    "works_count": 12
+    "works_count": 15
   },
   "works": {
     "https://doi.org/10.1037/cou0000368": {
-      "cited_by_count": 76,
+      "cited_by_count": 92,
       "counts_by_year": [
         {
           "year": 2026,
-          "cited_by_count": 17
+          "cited_by_count": 21
         },
         {
           "year": 2025,
-          "cited_by_count": 14
+          "cited_by_count": 18
         },
         {
           "year": 2024,
-          "cited_by_count": 11
+          "cited_by_count": 13
         }
       ]
     },
     "https://doi.org/10.3389/fpsyg.2021.611464": {
-      "cited_by_count": 14,
+      "cited_by_count": 19,
       "counts_by_year": [
         {
           "year": 2026,
-          "cited_by_count": 2
+          "cited_by_count": 5
         },
         {
           "year": 2025,
-          "cited_by_count": 1
+          "cited_by_count": 3
         },
         {
           "year": 2024,
@@ -41,12 +41,25 @@
         }
       ]
     },
-    "https://doi.org/10.23844/kjcp.2021.02.33.1.539": {
+    "https://doi.org/10.1177/10690727241254120": {
       "cited_by_count": 5,
       "counts_by_year": [
         {
           "year": 2026,
+          "cited_by_count": 3
+        },
+        {
+          "year": 2025,
           "cited_by_count": 2
+        }
+      ]
+    },
+    "https://doi.org/10.23844/kjcp.2021.02.33.1.539": {
+      "cited_by_count": 8,
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 3
         },
         {
           "year": 2025,
@@ -54,20 +67,7 @@
         },
         {
           "year": 2024,
-          "cited_by_count": 1
-        }
-      ]
-    },
-    "https://doi.org/10.1177/10690727241254120": {
-      "cited_by_count": 4,
-      "counts_by_year": [
-        {
-          "year": 2026,
-          "cited_by_count": 2
-        },
-        {
-          "year": 2025,
-          "cited_by_count": 2
+          "cited_by_count": 3
         }
       ]
     },
@@ -114,6 +114,18 @@
       "counts_by_year": []
     },
     "https://doi.org/10.1007/s12144-026-09934-5": {
+      "cited_by_count": 0,
+      "counts_by_year": []
+    },
+    "https://doi.org/10.1037/e515672026-001": {
+      "cited_by_count": 0,
+      "counts_by_year": []
+    },
+    "https://doi.org/10.23844/kjcp.2024.11.36.4.1563": {
+      "cited_by_count": 0,
+      "counts_by_year": []
+    },
+    "https://doi.org/10.1037/e515822026-001": {
       "cited_by_count": 0,
       "counts_by_year": []
     }
