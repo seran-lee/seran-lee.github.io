@@ -762,10 +762,6 @@
         <a href="editorial.html" class="btn-nav-map-pill" style="text-decoration:none;" title="Weekly Newsletter">
           <span>📰 Weekly Newsletter (11.01 ~ 11.07)</span>
         </a>
-        <a href="map.html" class="btn-nav-map-pill" title="지식 네트워크 맵으로 보기">
-          <span class="nav-pulse-dot"></span>
-          <span>🕸️ 지식 맵 ↗</span>
-        </a>
         <button class="btn-theme-toggle" id="themeToggleBtn">다크모드</button>
       </div>
     </div>
@@ -822,9 +818,6 @@
           <div class="featured-actions">
             <a href="editorial.html" class="btn-read-lead" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
               <span>주간 리포트 전문 읽기 (Issue 45) →</span>
-            </a>
-            <a href="map.html" class="btn-doi-direct" style="text-decoration:none;">
-              <span>🕸️ 주간 지식 맵 보기 ↗</span>
             </a>
             <a href="https://doi.org/10.1177/02762374261496214" target="_blank" rel="noopener" class="btn-doi-direct" style="color:var(--muted); font-size:12px;" title="PreWorkS 저널 원문">
               대표 논문 원문 (PreWorkS) ↗
@@ -2567,16 +2560,85 @@
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    // 백그라운드 카운트 동기화
+    // 백그라운드 카운트 및 신규 Zotero 논문 실시간 동기화
     async function syncZoteroLive() {
       try {
-        const zUrl = `https://api.zotero.org/users/${ZOTERO_USER_ID}/collections/${ZOTERO_COLLECTION}/items?format=json&limit=100&key=${ZOTERO_API_KEY}`;
-        const res = await fetch(zUrl);
-        if (res.ok) {
-          const items = await res.json();
-          const valid = items.filter(it => it.data && it.data.title && it.data.title !== "undefined" && it.data.title !== "PDF" && !it.data.title.toLowerCase().includes("benchmark"));
-          headerStatus.textContent = `보관 서재 ${valid.length}편`;
+        const KNOWN_LABELS = new Set([
+          "저널모니터링", "PWT/Decent Work", "직업심리학",
+          "취약노동/구조적제약", "AI·디지털진로", "관심학자"
+        ]);
+        const normalizeDoi = (d) => String(d || "").replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").trim().toLowerCase();
+        const normalizeTitle = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9가-힣]/g, "");
+
+        let items = [];
+        let start = 0;
+        const limit = 100;
+        while (start < 1000) {
+          const zUrl = `https://api.zotero.org/users/${ZOTERO_USER_ID}/collections/${ZOTERO_COLLECTION}/items/top?format=json&limit=${limit}&start=${start}&sort=dateAdded&direction=desc&key=${ZOTERO_API_KEY}`;
+          const res = await fetch(zUrl);
+          if (!res.ok) break;
+          const batch = await res.json();
+          if (!Array.isArray(batch) || batch.length === 0) break;
+          items.push(...batch);
+          if (batch.length < limit) break;
+          start += limit;
         }
+
+        if (items.length === 0) return;
+
+        const existingDois = new Set(allPapers.map(p => normalizeDoi(p.doi)).filter(Boolean));
+        const existingTitles = new Set(allPapers.map(p => normalizeTitle(p.title)).filter(Boolean));
+        const existingKeys = new Set(allPapers.map(p => p.zoteroKey).filter(Boolean));
+
+        const newPapers = [];
+        for (const it of items) {
+          const d = it.data || {};
+          const title = (d.title || "").trim();
+          if (!title || title === "undefined" || title === "PDF" || title.toLowerCase().includes("benchmark")) continue;
+
+          const normDoi = normalizeDoi(d.DOI);
+          const normTitle = normalizeTitle(title);
+          if ((it.key && existingKeys.has(it.key)) || (normDoi && existingDois.has(normDoi)) || (normTitle && existingTitles.has(normTitle))) {
+            continue;
+          }
+
+          if (it.key) existingKeys.add(it.key);
+          if (normDoi) existingDois.add(normDoi);
+          if (normTitle) existingTitles.add(normTitle);
+
+          const tags = (d.tags || []).map(t => t.tag).filter(Boolean);
+          const matchedLabel = tags.find(t => KNOWN_LABELS.has(t)) || "저널모니터링";
+          const authors = (d.creators || [])
+            .map(c => c.name || [c.firstName, c.lastName].filter(Boolean).join(" "))
+            .filter(Boolean)
+            .join(", ") || "저자 미상";
+          const pubDate = (d.date || d.dateAdded || "").substring(0, 10);
+
+          newPapers.push({
+            id: "zot_" + it.key,
+            zoteroKey: it.key,
+            title: title,
+            authors: authors,
+            firstAffiliation: "",
+            venue: d.publicationTitle || d.bookTitle || "Zotero Archive",
+            pubDate: pubDate,
+            isCore: tags.includes("핵심저널") ? "SSCI급(Core)" : "",
+            doi: d.DOI || d.url || "",
+            abstract: d.abstractNote || "",
+            queryLabel: matchedLabel,
+            aiPurpose: "",
+            aiFindings: "",
+            aiImplications: "",
+            keywords: tags.filter(t => t !== "Research Briefing").join(", "),
+            isCitation: false
+          });
+        }
+
+        if (newPapers.length > 0) {
+          allPapers = [...newPapers, ...allPapers];
+          render();
+        }
+        headerStatus.textContent = `보관 서재 ${allPapers.length}편`;
       } catch (err) {
         headerStatus.textContent = `보관 서재 ${allPapers.length}편`;
       }
